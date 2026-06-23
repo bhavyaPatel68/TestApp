@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Wheel Spinner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-panel">
+      <div>
+        <p class="eyebrow">Wheel Spinner</p>
+        <h1>Spin to win with custom entries</h1>
+        <p>One option per line. Add a weight like <code>Pizza (40)</code> to control how big each slice is.</p>
+      </div>
+      <div class="status-panel" id="winnerPanel">
+        <strong>Winner</strong>
+        <p id="winnerText">No spin yet</p>
+      </div>
+    </header>
+
+    <main class="layout-grid">
+      <!-- Left column: inputs + history -->
+      <div class="left-column">
+        <section class="panel input-panel">
+          <div class="panel-header">
+            <h2>Wheel Options</h2>
+            <div class="button-row">
+              <button id="updateButton" class="secondary">Update</button>
+              <button id="resetButton" class="secondary">Reset</button>
+            </div>
+          </div>
+
+          <p class="hint">
+            Weights are optional — e.g. <code>Rare Item (5)</code> gives it 5% of the wheel.
+            Unweighted items share the remainder equally.
+          </p>
+          <textarea id="optionsInput" placeholder="Enter each option on its own line&#10;e.g. Pizza (30)&#10;Burgers&#10;Sushi (20)"></textarea>
+          <p id="errorText" class="error-message" aria-live="polite"></p>
+
+          <div class="action-row">
+            <button id="spinButton" class="primary">SPIN</button>
+          </div>
+        </section>
+
+        <!-- Spin history -->
+        <section class="panel history-card">
+          <div class="history-header">
+            <h3>Spin History</h3>
+            <button id="clearHistoryButton" class="secondary" style="padding: 8px 14px; font-size: 0.85rem;">Clear</button>
+          </div>
+          <ul id="historyList"></ul>
+        </section>
+      </div>
+
+      <!-- Right column: wheel -->
+      <section class="panel wheel-panel">
+        <div class="canvas-wrap">
+          <canvas id="wheelCanvas" width="500" height="500"></canvas>
+          <div class="pointer"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confettiContainer" class="confetti-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
