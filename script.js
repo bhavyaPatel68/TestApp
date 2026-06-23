@@ -27,6 +27,19 @@
   let spinning    = false;
   let spinHistory = [];
 
+  /* ─── HiDPI canvas setup ─────────────────────────────────────────── */
+  const LOGICAL_SIZE = 500; // CSS pixels
+  function setupCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width  = LOGICAL_SIZE * dpr;
+    canvas.height = LOGICAL_SIZE * dpr;
+    canvas.style.width  = LOGICAL_SIZE + 'px';
+    canvas.style.height = LOGICAL_SIZE + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // scale all draws up by dpr
+  }
+  setupCanvas();
+  window.addEventListener('resize', () => { setupCanvas(); drawWheel(); });
+
   /* ─── Boot ───────────────────────────────────────────────────────── */
   optionsInput.value = DEFAULT_TEXT;
   buildSegments();
@@ -113,12 +126,12 @@
 
   /* ─── Canvas drawing ─────────────────────────────────────────────── */
   function drawWheel() {
-    const W  = canvas.width;
+    const W  = LOGICAL_SIZE;
     const cx = W / 2;
     const cy = W / 2;
     const R  = W / 2 - 10;
 
-    ctx.clearRect(0, 0, W, W);
+    ctx.clearRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
 
     if (segments.length === 0) {
       // Empty state ring
